@@ -28,7 +28,7 @@ mkdir -p "$P/app/fonts" "$P/app/hyph" "$P/app/dict" "$P/runtime/libs.aarch64" "$
 cp "$ROOT"/app/*.lua "$ROOT/app/whatsnew.txt" "$ROOT/app/splash.png" "$P/app/"
 cp "$ROOT"/app/hyph/*.txt "$P/app/hyph/"
 cp "$ROOT"/app/dict/* "$P/app/dict/"
-cp "$ROOT"/app/dict/WordNet-LICENSE.txt "$P/LICENSES/"
+cp "$ROOT"/app/dict/*-LICENSE.txt "$ROOT"/app/dict/*-ATTRIBUTION.txt "$P/LICENSES/"
 cp "$ROOT"/app/fonts/*.ttf "$ROOT"/app/fonts/*.otf "$P/app/fonts/"
 cp "$ROOT"/app/fonts/*-OFL.txt "$P/LICENSES/"
 cp "$ROOT/runtime/love.aarch64" "$P/runtime/"
