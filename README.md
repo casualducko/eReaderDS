@@ -811,7 +811,8 @@ the facing page (A for more of a long entry, B to close).
 
 ![Looking up a word, with a highlight above it](docs/screenshots/lookup.png)
 
-English (WordNet) is built in. To add others, copy **StarDict** dictionaries
+English (WordNet) and Portuguese (including Brazilian usage) are built in.
+To add others, copy **StarDict** dictionaries
 (the files KOReader uses: `.ifo`, `.idx`, `.dict` or `.dict.dz`, and `.syn`
 if there is one) into `Ebook/Dictionaries`. By default every dictionary with
 the word is shown, yours first; pick a single one in
@@ -939,6 +940,10 @@ About & Credits**).
 - **Dictionary:** [WordNet](https://wordnet.princeton.edu) 3.1, © 2011
   Princeton University, under the WordNet license
   (`app/dict/WordNet-LICENSE.txt`); converted by `tools/build-wordnet.py`.
+- **Portuguese dictionary:** [koreader-dicts v1.3.0 (`pt-pt`)](https://github.com/DanielGregorini/koreader-dicts/releases/tag/v1.3.0),
+  based on Wiktionary and licensed under CC BY-SA 4.0
+  (`app/dict/Portuguese-LICENSE.txt`, `app/dict/Portuguese-ATTRIBUTION.txt`).
+  The display name was changed to Português.
 - **QR codes:** [qrencode.lua](https://github.com/speedata/luaqrcode) by
   Patrick Gundlach and contributors (BSD license, in `app/qrencode.lua`).
 - **Engine:** [LÖVE](https://love2d.org) 11.5 (zlib license), from the
