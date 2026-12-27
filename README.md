@@ -312,7 +312,8 @@ last row. Tap **‹** or **›** to change a value, or use the D-pad.
    what's only for text (Find in Book, Text size, Fonts, Page layout) is
    left out.
 2. What's set once. **Page layout:** Line spacing, Margins, Top/bottom
-   margins, Justify text, Hyphenation. **More settings:** **Night Mode**
+   margins, Justify text, Hyphenation. **More settings:** **Interface language**
+   ([below](#interface-language)), **Night Mode**
    ([below](#night-mode)), **Status Bar ›** (what the top and bottom lines
    show, and the clock style), **Reading & Device ›** (page-turn animation,
    what a tap does, highlight color, highlights on dark themes (Bright or
@@ -323,6 +324,19 @@ last row. Tap **‹** or **›** to change a value, or use the D-pad.
    ([below](#koreader-sync)). Then **Help & About ›** (Help, What's New,
    Check for Updates, Update notices, Report a Problem, About & Credits)
    and **Quit**.
+
+## Interface language
+
+English is the default. **Settings → More settings → Interface language**
+offers **English** and **简体中文** (Simplified Chinese), effective at once and
+remembered in `ui_lang` in `settings.txt`. Chinese translates the reader's
+menus, settings, hints and common messages; book text, book metadata and your
+chosen reading font are not changed. For Chinese selected, the interface fonts
+fall back to the bundled Noto Sans CJK SC Regular for characters Latin-only
+fonts lack, so Chinese book titles and authors in the library display properly.
+The fallback is not loaded while English is selected. Some rare or very long
+English messages may still be untranslated. Translation sources are in
+`translations/zh_CN/`; `tools/build-i18n.py` rebuilds `app/i18n_zh.lua`.
 
 ## Features
 
@@ -885,8 +899,10 @@ problem (on ROCKNIX and BananaOS `roms/ports/eReaderDS/log.txt`; GammaOS has no 
 - No tables, fixed-layout EPUBs, PDF, MOBI or DRM-protected books.
 - Comics: `.cbz` with JPEG or PNG pages; not `.cbr` (RAR) or WebP pages yet.
 - Hyphenation and the built-in dictionary are English only.
-- Chinese, Japanese and a few other scripts show as boxes: no built-in font
-  has them.
+- Chinese, Japanese and a few other scripts need a reading font with their
+  glyphs: no built-in reading font has CJK. Choose a CJK `.ttf`/`.otf` in
+  **Settings → Fonts**. (The optional Simplified Chinese interface includes a
+  Noto Sans CJK SC fallback for interface labels and library titles only.)
 - On GammaOS, eReaderDS closes to install an update (open it again), and the
   **curved-arrow** button belongs to GammaOS.
 
@@ -933,6 +949,10 @@ About & Credits**).
   Crimson Pro, Bitter, Atkinson Hyperlegible Next, EB Garamond, Lora,
   Merriweather and Vollkorn are static instances generated from their
   variable fonts (`tools/build-fonts.py` for Crimson Pro and the last four).
+- **Simplified Chinese localization:** interface translations, rendering
+  hooks and integration by xuxi0125. **Noto Sans CJK SC Regular** is used as
+  the optional interface fallback (not a reading font), under the SIL Open Font
+  License 1.1 (`app/fonts/NotoSansCJK-OFL.txt`).
 - **Hyphenation:** US English patterns from TeX's
   [hyph-utf8](https://www.hyphenation.org/tex), © Gerard D.C. Kuiken (notice
   in `app/hyph/en-us.txt`).

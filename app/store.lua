@@ -5,6 +5,7 @@ local Android = require("android")
 
 local DEFAULTS = {
     font = "Crimson Pro", font_size = 40, spacing = 0.85, margins = 1, vmargins = 2, justify = true,
+    ui_lang = "en",    -- interface language: "en" (default) or "zh" (Simplified Chinese)
     hyphenate = false, -- English books only (the patterns are US English)
     lib_sort = "recent", -- library order: "recent" | "title" | "author" | "series" | "progress"
     dict = "all",      -- dictionary for look-ups: "all" or a dictionary's name
@@ -299,6 +300,7 @@ function M.load_settings()
     -- Values edited by hand (or from older versions) that aren't valid fall
     -- back to the default.
     local ENUMS = {
+        ui_lang = { en = true, zh = true },
         lib_sort = { recent = true, title = true, author = true, series = true, progress = true },
         lid = { sleep = true, screen = true },
         tap = { next = true, menu = true },

@@ -19,6 +19,8 @@ local Battery = require("battery")
 local Timezone = require("timezone")
 local Opds = require("opds")
 local VERSION = require("version")
+-- Optional interface language (English remains the default) and CJK fallback for UI fonts.
+require("i18n").install()
 
 local SCREEN_W, SCREEN_H = 1024, 768
 local PAGE_W, PAGE_H = 768, 1024
@@ -169,7 +171,10 @@ local function load_font(file, size)
         app.font_files[file] = data
     end
     local ok, f = pcall(love.graphics.newFont, data, size)
-    if ok then return f end
+    if ok then
+        require("i18n").add_fallback(f, size)
+        return f
+    end
     return love.graphics.newFont(size)
 end
 
@@ -177,6 +182,7 @@ local function build_fonts()
     local loaded, name = Fonts.load(S.font, S.font_size)
     for k, v in pairs(loaded) do fonts[k] = v end
     fonts.name = name
+    require("i18n").set_reading_fonts(fonts)
     clear_pages()
     -- The fonts just replaced hold native memory Lua's collector doesn't see
     -- (it would take its time with a heap this small): free them now.
@@ -1591,9 +1597,9 @@ end
 
 -- "Finished ✓", "Reading · 16%", or nil for a book not started.
 function app.book_status(p)
-    if Store.get_finished(p) then return "Finished ✓" end
+    if Store.get_finished(p) then return require("i18n").translate("Finished ✓") end
     local pr = Store.get_progress(p)
-    if pr and pr.pct >= 0.005 then return "Reading  ·  " .. math.floor(pr.pct * 100 + 0.5) .. "%" end
+    if pr and pr.pct >= 0.005 then return require("i18n").translate("Reading  ·  " .. math.floor(pr.pct * 100 + 0.5) .. "%") end
 end
 
 function library.sort(items)
@@ -3922,6 +3928,12 @@ local function menu_items()
             end },
         })),
         app.menu_on_page(2, section("More settings", {
+            { label = "Interface language", value = S.ui_lang == "zh" and "简体中文" or "English", adjust = function(d)
+                S.ui_lang = cycle({ "en", "zh" }, S.ui_lang, d)
+                require("i18n").set_language(S.ui_lang)
+                Store.save_settings(S)
+                redraw()
+            end },
             { label = "Night Mode", value = app.night_summary(), opens = true, act = function() open_sub("night") end },
             { label = "Status Bar", value = "›", act = function() open_sub("status") end },
             { label = "Reading & Device", value = "›", act = function() open_sub("more") end },
@@ -4766,7 +4778,8 @@ function app.hints(x, y, list)
     y = y or PAGE_H - 70
     local function width(f, fb)
         local w = 0
-        for i = 1, #list, 2 do w = w + fb:getWidth(app.key(list[i])) + 9 + f:getWidth(list[i + 1]) + 32 end
+        local I = require("i18n")
+        for i = 1, #list, 2 do w = w + fb:getWidth(app.key(list[i])) + 9 + f:getWidth(I.hint(list[i + 1])) + 32 end
         return w - 32
     end
     local f, fb = ui.hint or ui.small, ui.hint_bold or ui.small_bold
@@ -4781,8 +4794,9 @@ function app.hints(x, y, list)
         x = x + fb:getWidth(key) + 9
         love.graphics.setFont(f)
         color(th.dim)
-        love.graphics.print(list[i + 1], x, y)
-        x = x + f:getWidth(list[i + 1]) + 32
+        local desc = require("i18n").hint(list[i + 1])
+        love.graphics.print(desc, x, y)
+        x = x + f:getWidth(desc) + 32
         app.hints_end = x - 32                             -- (for app.count, so they don't overlap)
         -- On the touchscreen, a hint for a button can be tapped instead of
         -- pressing it (see app.hint_tap).
@@ -5985,7 +5999,7 @@ local function draw_library(side)
             -- The sort order, changed with left/right, like a settings value.
             love.graphics.setFont(ui.font)
             color(th.dim)
-            love.graphics.printf("‹ " .. SORT_NAMES[S.lib_sort] .. " ›", x,
+            love.graphics.printf("‹ " .. require("i18n").translate(SORT_NAMES[S.lib_sort]) .. " ›", x,
                 60 + ui.title:getBaseline() - ui.font:getBaseline(), w, "right")
             local row_h = 96
             if library.sel < library.top then library.top = library.sel end
@@ -6090,8 +6104,7 @@ local function draw_library(side)
         love.graphics.setFont(ui.font)
         color(th.dim)
         local folder, where = Store.books_folder()
-        love.graphics.printf("Copy .epub, .cbz or .txt files into the " .. folder .. " folder"
-            .. (where and (" " .. where) or "") .. " (folders inside it are fine), or tap Get Books to download some or send them from a phone or computer.", x, 180, w, "left")
+        love.graphics.printf(require("i18n").library_empty(folder, where), x, 180, w, "left")
         love.graphics.setFont(ui.small)
         if not require("android").phone then app.hints(x, nil, { "Anbernic button", "quit" }) end
         love.graphics.printf("v" .. VERSION, x, PAGE_H - 70, w, "right")
@@ -6464,7 +6477,7 @@ local function draw_menu_panel(side)
             -- Section header: small dimmed capitals and a hairline.
             love.graphics.setFont(ui.small)
             color(th.dim)
-            local label = row.text:upper()
+            local label = require("i18n").header(row.text)
             local ty = row.y + row.h - ui.small:getHeight() - 2
             love.graphics.print(label, x, ty)
             local lx = x + ui.small:getWidth(label) + 14
@@ -7107,6 +7120,7 @@ end
 app.BUTTON_H, app.TAP_PAD = 60, 12
 
 function app.button(bx, by, bw, bh, label, key, style)
+    label = require("i18n").translate(label)
     local th = theme()
     if style == "off" then
         color(th.dim, 0.5)
@@ -7116,7 +7130,9 @@ function app.button(bx, by, bw, bh, label, key, style)
         color(style == "strong" and th.fg or style == "plain" and th.bg or th.sel)
         love.graphics.rectangle("fill", bx, by, bw, bh, bh / 2, bh / 2)
     end
-    local k = key and ("   " .. app.key(key)) or ""
+    local keylabel = key and app.key(key)
+    if keylabel then keylabel = require("i18n").translate(keylabel) end
+    local k = keylabel and ("   " .. keylabel) or ""
     local lx = bx + (bw - ui.font:getWidth(label) - ui.small:getWidth(k)) / 2
     local ly = centered_y(ui.font, UI_SIZE, by, bh)
     love.graphics.setFont(ui.font)
@@ -13123,6 +13139,7 @@ function love.load()
     print("[reader] eReaderDS v" .. VERSION .. " (uptime " .. app.uptime() .. ")")
     local ts = love.timer.getTime()
     S = Store.load_settings()
+    require("i18n").set_language(S.ui_lang)
     app.my_themes_load()
     if S.chrome == false then
         -- "Page info: Off" from older versions: hide the status bar text.

@@ -30,6 +30,7 @@ cp "$ROOT"/app/hyph/*.txt "$P/app/hyph/"
 cp "$ROOT"/app/dict/* "$P/app/dict/"
 cp "$ROOT"/app/dict/WordNet-LICENSE.txt "$P/LICENSES/"
 cp "$ROOT"/app/fonts/*.ttf "$ROOT"/app/fonts/*.otf "$P/app/fonts/"
+cp "$ROOT/app/ui-cjk.otf" "$P/app/"       # optional zh interface fallback; never listed as a reading font
 cp "$ROOT"/app/fonts/*-OFL.txt "$P/LICENSES/"
 cp "$ROOT/runtime/love.aarch64" "$P/runtime/"
 cp "$ROOT"/runtime/libs.aarch64/* "$P/runtime/libs.aarch64/"
