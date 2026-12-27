@@ -169,6 +169,8 @@ Ports/eReaderDS/
 | `app/backlight.lua` | Screen brightness through sysfs |
 | `app/touch.lua` | Raw evdev touchscreen reader (LuaJIT FFI) |
 | `app/fonts.lua` | Font discovery, family/style grouping from the font name table, loading |
+| `app/i18n.lua` | Optional interface language: render hooks, fallback UI font, hints and headings; English is the default |
+| `app/i18n_zh.lua` | Generated Simplified Chinese table (edit `translations/zh_CN/*.json`, run `tools/build-i18n.py`) |
 | `app/battery.lua` | Battery level for the status bar (sysfs, cached) |
 | `app/keyprobe.lua` | Input diagnostics: logs input devices and the first raw key presses |
 | `app/conf.lua` | LÖVE window configuration |
@@ -341,4 +343,3 @@ GET_BOOK_COUNT is answered with the full (brief) metadata of the books it
 keeps in `.ereaderds/calibre.json`; SEND_BOOK is answered with a plain lpath
 ("Title - Author.epub", without Calibre's " (id)") when that name is free.
 Books go to `<books>/Calibre/`, the only place a DELETE_BOOK may remove from.
-

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Optional Simplified Chinese interface.** Settings → More settings → Interface language offers English (the default) and 简体中文. The choice is saved as `ui_lang`, applies immediately and leaves the reading font, book text, existing settings and the signed in-app updater unchanged. About 800 UI strings, dynamic status/update sentences and button hints are translated; rare messages may remain English. When Chinese is selected, UI labels and library/title text without Latin glyphs fall back to bundled Noto Sans CJK SC Regular (SIL OFL 1.1); English does not load that font. Book body still uses the reader's selected font. Translation sources are under `translations/zh_CN/`; `tools/build-i18n.py` rebuilds the table and `tools/test-i18n.lua` checks both languages, width-measured hints, reading-text pass-through and on-demand fallback.
+
 ## v1.28.1
 
 - **Get Books: remove a catalog of yours.** The only way was to edit `opds.txt` by hand. Select one of your own catalogs and Y (or the Remove button that appears on its row, for the touchscreen) asks "Remove <name>?" and takes its lines out of `opds.txt` (`Opds.remove_catalog`: comments and other catalogs stay). Project Gutenberg and Standard Ebooks have no Remove; `gutenberg = off` / `standardebooks = off` in `opds.txt` hides them. Script actions `getbooks`, `catsel`, `catremove`, `catyes`.
